@@ -1,0 +1,500 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x5b35f9b48170 .scope module, "tb_mac_cell" "tb_mac_cell" 2 17;
+ .timescale -9 -12;
+v0x5b35f9b9e4b0_0 .var "a_in", 15 0;
+v0x5b35f9b9e590_0 .net "a_out", 15 0, v0x5b35f9b795d0_0;  1 drivers
+v0x5b35f9b9e630_0 .var "acc_clear", 0 0;
+v0x5b35f9b9e730_0 .var "acc_in", 31 0;
+v0x5b35f9b9e800_0 .net "acc_out", 31 0, L_0x5b35f9b784d0;  1 drivers
+v0x5b35f9b9e8a0_0 .var "clk", 0 0;
+v0x5b35f9b9e970_0 .var "enable", 0 0;
+v0x5b35f9b9ea40_0 .var/i "fail", 31 0;
+v0x5b35f9b9eae0_0 .var/i "pass", 31 0;
+v0x5b35f9b9eb80_0 .var "rst_n", 0 0;
+v0x5b35f9b9ec50_0 .var "w_in", 15 0;
+v0x5b35f9b9ed20_0 .net "w_out", 15 0, v0x5b35f9b9e150_0;  1 drivers
+E_0x5b35f9b6d4c0 .event posedge, v0x5b35f9b9dd50_0;
+S_0x5b35f9b1b490 .scope task, "check" "check" 2 49, 2 49 0, S_0x5b35f9b48170;
+ .timescale -9 -12;
+v0x5b35f9b73f00_0 .var "expected", 63 0;
+v0x5b35f9b749e0_0 .var "got", 63 0;
+v0x5b35f9b765d0_0 .var "test_name", 127 0;
+TD_tb_mac_cell.check ;
+    %load/vec4 v0x5b35f9b749e0_0;
+    %load/vec4 v0x5b35f9b73f00_0;
+    %cmp/e;
+    %jmp/0xz  T_0.0, 6;
+    %vpi_call 2 55 "$display", "  \033[92m\342\234\223\033[0m  %s = %0d", v0x5b35f9b765d0_0, v0x5b35f9b749e0_0 {0 0 0};
+    %load/vec4 v0x5b35f9b9eae0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5b35f9b9eae0_0, 0, 32;
+    %jmp T_0.1;
+T_0.0 ;
+    %vpi_call 2 58 "$display", "  \033[91m\342\234\227\033[0m  %s: got %0d, expected %0d", v0x5b35f9b765d0_0, v0x5b35f9b749e0_0, v0x5b35f9b73f00_0 {0 0 0};
+    %load/vec4 v0x5b35f9b9ea40_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5b35f9b9ea40_0, 0, 32;
+T_0.1 ;
+    %end;
+S_0x5b35f9b9d400 .scope module, "dut" "mac_cell" 2 34, 3 11 0, S_0x5b35f9b48170;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "enable";
+    .port_info 3 /INPUT 16 "a_in";
+    .port_info 4 /INPUT 16 "w_in";
+    .port_info 5 /OUTPUT 16 "a_out";
+    .port_info 6 /OUTPUT 16 "w_out";
+    .port_info 7 /OUTPUT 32 "acc_out";
+    .port_info 8 /INPUT 32 "acc_in";
+    .port_info 9 /INPUT 1 "acc_clear";
+P_0x5b35f9b47440 .param/l "ACC_WIDTH" 0 3 13, +C4<00000000000000000000000000100000>;
+P_0x5b35f9b47480 .param/l "DATA_WIDTH" 0 3 12, +C4<00000000000000000000000000010000>;
+L_0x5b35f9b76470 .functor BUFZ 16, v0x5b35f9b9e4b0_0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+L_0x5b35f9b771b0 .functor BUFZ 16, v0x5b35f9b9ec50_0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+L_0x5b35f9b784d0 .functor BUFZ 32, v0x5b35f9b9dc70_0, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+v0x5b35f9b77310_0 .net/s *"_ivl_4", 31 0, L_0x5b35f9b9ee70;  1 drivers
+v0x5b35f9b78630_0 .net/s *"_ivl_6", 31 0, L_0x5b35f9b9ef60;  1 drivers
+v0x5b35f9b79040_0 .net "a_in", 15 0, v0x5b35f9b9e4b0_0;  1 drivers
+v0x5b35f9b795d0_0 .var "a_out", 15 0;
+v0x5b35f9b9d8c0_0 .net/s "a_signed", 15 0, L_0x5b35f9b76470;  1 drivers
+v0x5b35f9b9d9f0_0 .net "acc_clear", 0 0, v0x5b35f9b9e630_0;  1 drivers
+v0x5b35f9b9dab0_0 .net "acc_in", 31 0, v0x5b35f9b9e730_0;  1 drivers
+v0x5b35f9b9db90_0 .net "acc_out", 31 0, L_0x5b35f9b784d0;  alias, 1 drivers
+v0x5b35f9b9dc70_0 .var "acc_reg", 31 0;
+v0x5b35f9b9dd50_0 .net "clk", 0 0, v0x5b35f9b9e8a0_0;  1 drivers
+v0x5b35f9b9de10_0 .net "enable", 0 0, v0x5b35f9b9e970_0;  1 drivers
+v0x5b35f9b9ded0_0 .net/s "product", 31 0, L_0x5b35f9b9f050;  1 drivers
+v0x5b35f9b9dfb0_0 .net "rst_n", 0 0, v0x5b35f9b9eb80_0;  1 drivers
+v0x5b35f9b9e070_0 .net "w_in", 15 0, v0x5b35f9b9ec50_0;  1 drivers
+v0x5b35f9b9e150_0 .var "w_out", 15 0;
+v0x5b35f9b9e230_0 .net/s "w_signed", 15 0, L_0x5b35f9b771b0;  1 drivers
+E_0x5b35f9b69650/0 .event negedge, v0x5b35f9b9dfb0_0;
+E_0x5b35f9b69650/1 .event posedge, v0x5b35f9b9dd50_0;
+E_0x5b35f9b69650 .event/or E_0x5b35f9b69650/0, E_0x5b35f9b69650/1;
+L_0x5b35f9b9ee70 .extend/s 32, L_0x5b35f9b76470;
+L_0x5b35f9b9ef60 .extend/s 32, L_0x5b35f9b771b0;
+L_0x5b35f9b9f050 .arith/mult 32, L_0x5b35f9b9ee70, L_0x5b35f9b9ef60;
+    .scope S_0x5b35f9b9d400;
+T_1 ;
+    %wait E_0x5b35f9b69650;
+    %load/vec4 v0x5b35f9b9dfb0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5b35f9b9dc70_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5b35f9b795d0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5b35f9b9e150_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/vec4 v0x5b35f9b9de10_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.2, 8;
+    %load/vec4 v0x5b35f9b79040_0;
+    %assign/vec4 v0x5b35f9b795d0_0, 0;
+    %load/vec4 v0x5b35f9b9e070_0;
+    %assign/vec4 v0x5b35f9b9e150_0, 0;
+    %load/vec4 v0x5b35f9b9d9f0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.4, 8;
+    %load/vec4 v0x5b35f9b9dab0_0;
+    %load/vec4 v0x5b35f9b9ded0_0;
+    %add;
+    %assign/vec4 v0x5b35f9b9dc70_0, 0;
+    %jmp T_1.5;
+T_1.4 ;
+    %load/vec4 v0x5b35f9b9dc70_0;
+    %load/vec4 v0x5b35f9b9ded0_0;
+    %add;
+    %assign/vec4 v0x5b35f9b9dc70_0, 0;
+T_1.5 ;
+T_1.2 ;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0x5b35f9b48170;
+T_2 ;
+    %delay 5000, 0;
+    %load/vec4 v0x5b35f9b9e8a0_0;
+    %inv;
+    %store/vec4 v0x5b35f9b9e8a0_0, 0, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_0x5b35f9b48170;
+T_3 ;
+    %vpi_call 2 67 "$dumpfile", "mac_cell.vcd" {0 0 0};
+    %vpi_call 2 68 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x5b35f9b48170 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e8a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9eb80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e970_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9e730_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9eae0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9ea40_0, 0, 32;
+    %vpi_call 2 74 "$display", "\012\033[96m\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\033[0m" {0 0 0};
+    %vpi_call 2 75 "$display", "\033[1m\033[96m  MAC CELL TESTBENCH\033[0m" {0 0 0};
+    %vpi_call 2 76 "$display", "\033[96m\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\033[0m\012" {0 0 0};
+    %vpi_call 2 79 "$display", "  \033[95m\342\224\200\342\224\200 Test 1: Reset\033[0m" {0 0 0};
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9eb80_0, 0, 1;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 0, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 6382435, 0, 32; draw_string_vec4
+    %pushi/vec4 543254132, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701978226, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1702061428, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 86 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 2: Basic MAC  3 \303\227 4 = 12\033[0m" {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e970_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 3, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 4, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9e730_0, 0, 32;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 12, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 13088, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 18446744073702678580, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 99 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 3: Accumulate  12 + 5\303\2276 = 42\033[0m" {0 0 0};
+    %pushi/vec4 5, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 6, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 42, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 49, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 840968992, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 18446744073709524790, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 106 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 4: Running sum  42 + 2\303\2273 + 7\303\2271 + 4\303\2274\033[0m" {0 0 0};
+    %pushi/vec4 2, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 3, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 7, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 4, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 4, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 71, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 7501166, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852403303, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 544437613, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 116 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 5: Signed  (-3) \303\227 4 = -12\033[0m" {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 65533, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 4, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9e730_0, 0, 32;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/s 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 4294967295, 0, 32;
+    %concati/vec4 4294967284, 0, 32;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 40, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 758327584, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 18446744073702678580, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 128 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 6: Signed  (-5) \303\227 (-7) = 35\033[0m" {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 65531, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 65529, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9e730_0, 0, 32;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 35, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 674051369, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 18446744073709524768, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 674051881, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 140 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 7: Data flows to neighbours\033[0m" {0 0 0};
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 51966, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e590_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 48879, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 3202280168, 0, 33;
+    %concati/vec4 2176943565, 0, 33;
+    %concati/vec4 3453067721, 0, 32;
+    %concati/vec4 796223336, 0, 30;
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %load/vec4 v0x5b35f9b9ed20_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 51966, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 3202280168, 0, 33;
+    %concati/vec4 2176943565, 0, 33;
+    %concati/vec4 3453067721, 0, 32;
+    %concati/vec4 796223336, 0, 30;
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 149 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 8: Disabled \342\200\224 acc must not change\033[0m" {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e970_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 100, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 100, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 3469361390, 0, 33;
+    %concati/vec4 3502955584, 0, 32;
+    %concati/vec4 3369264834, 0, 32;
+    %concati/vec4 1651271012, 0, 31;
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 156 "$display", "  \033[92m\342\234\223\033[0m  acc unchanged while disabled = %0d", v0x5b35f9b9e800_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e970_0, 0, 1;
+    %vpi_call 2 160 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 9: Large values  32767 \303\227 32767\033[0m" {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 32767, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 32767, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5b35f9b9e730_0, 0, 32;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 1073676289, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 2163507396, 0, 34;
+    %concati/vec4 2965429452, 0, 32;
+    %concati/vec4 2967002328, 0, 32;
+    %concati/vec4 741488697, 0, 30;
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 172 "$display", "\012  \033[95m\342\224\200\342\224\200 Test 10: Clear resets mid-stream\033[0m" {0 0 0};
+    %pushi/vec4 10, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 10, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5b35f9b9e630_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9e4b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x5b35f9b9ec50_0, 0, 16;
+    %wait E_0x5b35f9b6d4c0;
+    %delay 1000, 0;
+    %load/vec4 v0x5b35f9b9e800_0;
+    %pad/u 64;
+    %store/vec4 v0x5b35f9b749e0_0, 0, 64;
+    %pushi/vec4 1, 0, 64;
+    %store/vec4 v0x5b35f9b73f00_0, 0, 64;
+    %pushi/vec4 3269774024, 0, 33;
+    %concati/vec4 2178006144, 0, 33;
+    %concati/vec4 3339607236, 0, 32;
+    %concati/vec4 540876849, 0, 30;
+    %store/vec4 v0x5b35f9b765d0_0, 0, 128;
+    %fork TD_tb_mac_cell.check, S_0x5b35f9b1b490;
+    %join;
+    %vpi_call 2 185 "$display", "\012\033[96m\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\033[0m" {0 0 0};
+    %load/vec4 v0x5b35f9b9ea40_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_3.0, 4;
+    %vpi_call 2 187 "$display", "  \033[1m\033[92mALL %0d TESTS PASSED \342\234\223\033[0m", v0x5b35f9b9eae0_0 {0 0 0};
+    %jmp T_3.1;
+T_3.0 ;
+    %vpi_call 2 189 "$display", "  \033[92m%0d passed\033[0m  \033[91m%0d FAILED\033[0m", v0x5b35f9b9eae0_0, v0x5b35f9b9ea40_0 {0 0 0};
+    %vpi_call 2 190 "$display", "  \033[91mFix the failing tests before synthesizing.\033[0m" {0 0 0};
+T_3.1 ;
+    %vpi_call 2 192 "$display", "\033[96m\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\342\225\220\033[0m\012" {0 0 0};
+    %vpi_call 2 194 "$display", "  Waveform saved to: mac_cell.vcd" {0 0 0};
+    %vpi_call 2 195 "$display", "  View with: gtkwave mac_cell.vcd\012" {0 0 0};
+    %vpi_call 2 197 "$finish" {0 0 0};
+    %end;
+    .thread T_3;
+    .scope S_0x5b35f9b48170;
+T_4 ;
+    %delay 10000000, 0;
+    %vpi_call 2 203 "$display", "\033[91mTIMEOUT \342\200\224 simulation hung\033[0m" {0 0 0};
+    %vpi_call 2 204 "$finish" {0 0 0};
+    %end;
+    .thread T_4;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tests/tb_mac_cell.v";
+    "rtl/core/mac_cell.v";
